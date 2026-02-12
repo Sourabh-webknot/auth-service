@@ -1,0 +1,18 @@
+# Air config for hot reload. Use: mage dev
+root = "."
+tmp_dir = "tmp"
+
+[build]
+  entrypoint = "./tmp/main"
+  cmd = "go build -o ./tmp/main ./cmd/"
+  exclude_dir = ["tmp", "vendor", ".git"]
+  exclude_regex = ["_test\\.go"]
+  include_ext = ["go"]
+  delay = 1000
+  send_interrupt = true
+  kill_delay = "10s"
+
+[misc]
+  clean_on_exit = true
+[log]
+  main_only = true
